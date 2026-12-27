@@ -1,0 +1,15 @@
+{
+  "name": "n8n-workflow-audit",
+  "version": "0.1.0",
+  "description": "Static security and reliability checks for exported n8n workflows",
+  "type": "module",
+  "bin": { "n8n-workflow-audit": "bin/n8n-workflow-audit.js" },
+  "scripts": {
+    "test": "node --test",
+    "audit": "node bin/n8n-workflow-audit.js"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["n8n", "security", "workflow", "audit", "cli"],
+  "author": "Raafae Saeed-Jaan",
+  "license": "MIT"
+}

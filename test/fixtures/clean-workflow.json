@@ -1,0 +1,31 @@
+{
+  "name": "Clean workflow",
+  "active": true,
+  "nodes": [
+    {
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "parameters": { "path": "notify", "authentication": "headerAuth", "httpMethod": "POST" },
+      "credentials": { "httpHeaderAuth": { "id": "1", "name": "Webhook Header Auth" } }
+    },
+    {
+      "name": "Call the Proxmox API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0],
+      "onError": "continueRegularOutput",
+      "parameters": { "url": "https://pve.example.com:8006/api2/json/version", "method": "GET" }
+    },
+    {
+      "name": "Format the result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 0],
+      "parameters": { "jsCode": "const data = $input.first().json;\nreturn [{ json: { version: data.version } }];" }
+    }
+  ],
+  "connections": { "Webhook": { "main": [[{ "node": "Call the Proxmox API", "type": "main", "index": 0 }]] } },
+  "settings": { "executionOrder": "v1" }
+}

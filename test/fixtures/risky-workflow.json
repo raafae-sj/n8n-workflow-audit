@@ -1,0 +1,100 @@
+{
+  "name": "Risky workflow",
+  "nodes": [
+    {
+      "name": "Public Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "parameters": {
+        "path": "deploy",
+        "authentication": "none",
+        "httpMethod": "POST"
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Telegram Bot",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "parameters": {
+        "chatId": "123",
+        "text": "hello",
+        "token": "7654321098:AAFakeTestTokenForTheAuditToolOnly_1234"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "name": "Run script",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "parameters": {
+        "command": "systemctl restart nginx"
+      },
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "name": "Read config",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const key = process.env.PROXMOX_TOKEN;\nreturn [{ json: { key } }];"
+      },
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "name": "Plain HTTP call",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "http://status.example.org/api",
+        "method": "GET"
+      },
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "name": "Pinned secret",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "url": "https://example.com",
+        "method": "GET",
+        "options": {
+          "password": "not-a-real-password-but-literal"
+        }
+      },
+      "position": [
+        1200,
+        0
+      ]
+    }
+  ],
+  "pinData": {
+    "Telegram Bot": [
+      {
+        "json": {
+          "header": "Bearer eyFake.eyFakePayload.signatureFake123456"
+        }
+      }
+    ]
+  },
+  "connections": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
